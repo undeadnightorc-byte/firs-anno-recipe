@@ -84,12 +84,6 @@ base = " {BLACK}(required)"
 [STR_CARGO_SUBTYPE_DISPLAY_CARGO_REQUIRED_SUPPLIED_FLAG]
 base = " {BLACK}(required, supplied)"
 
-[STR_CARGO_SUBTYPE_DISPLAY_CARGO_OPTIONAL_FLAG]
-base = " {BLACK}(optional)"
-
-[STR_CARGO_SUBTYPE_DISPLAY_CARGO_OPTIONAL_SUPPLIED_FLAG]
-base = " {BLACK}(optional, supplied)"
-
 [STR_EXTRA_TEXT_SECONDARY_NON_COMBINATORY]
 base = "{BLACK}Only produces when the {WHITE}required {BLACK}cargos (marked {WHITE}(required){BLACK}) are supplied."
 
@@ -100,10 +94,10 @@ base = "{BLACK}Only produces when {WHITE}both {BLACK}required cargos are supplie
 base = "{BLACK}Only produces when {WHITE}all {BLACK}required cargos (marked {WHITE}(required){BLACK}) are supplied."
 
 [STR_EXTRA_TEXT_SECONDARY_COMBINATORY_ANY_TWO]
-base = "{BLACK}Only produces when the {WHITE}two {BLACK}cargos marked {WHITE}(required){BLACK} are supplied. Supplying {WHITE}(optional){BLACK} cargos boosts production."
+base = "{BLACK}Only produces when the {WHITE}two {BLACK}cargos marked {WHITE}(required){BLACK} are supplied. Supplying other cargos boosts production."
 
 [STR_EXTRA_TEXT_SECONDARY_COMBINATORY_ANY_THREE]
-base = "{BLACK}Only produces when the {WHITE}three {BLACK}cargos marked {WHITE}(required){BLACK} are supplied. Supplying {WHITE}(optional){BLACK} cargos boosts production."
+base = "{BLACK}Only produces when the {WHITE}three {BLACK}cargos marked {WHITE}(required){BLACK} are supplied. Supplying other cargos boosts production."
 
 [STR_EXTRA_TEXT_TOWN_PRODUCER]
 base = "{BLACK}Production is proportional to town population. At least {WHITE}{SIGNED_WORD} units{BLACK} and not more than {WHITE}{SIGNED_WORD} units{BLACK} of cargo will be produced every minute."

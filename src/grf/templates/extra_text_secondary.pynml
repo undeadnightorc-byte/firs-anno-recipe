@@ -20,8 +20,8 @@ switch (FEAT_INDUSTRIES, SELF, ${industry.id}_extra_text, economy) {
                 (LOAD_PERM(${get_perm_num("required_input_mask")}) == 0 ? 2 : getbits(LOAD_PERM(${get_perm_num("required_input_mask")}), ${str(repeat.input_cargo.number - 1)}, 1) * 2)
                 + (LOAD_PERM(${get_perm_num("supplied_cycles_remaining_cargo_" + str(repeat.input_cargo.number))}) > 0 ? 1 : 0)
             ]) {
-            0: return 0x3800 + string(STR_CARGO_SUBTYPE_DISPLAY_CARGO_OPTIONAL_FLAG);
-            1: return 0x3800 + string(STR_CARGO_SUBTYPE_DISPLAY_CARGO_OPTIONAL_SUPPLIED_FLAG);
+            0: return 0x3800 + string(STR_EMPTY);
+            1: return 0x3800 + string(STR_EMPTY);
             2: return 0x3800 + string(STR_CARGO_SUBTYPE_DISPLAY_CARGO_REQUIRED_FLAG);
             3: return 0x3800 + string(STR_CARGO_SUBTYPE_DISPLAY_CARGO_REQUIRED_SUPPLIED_FLAG);
         }

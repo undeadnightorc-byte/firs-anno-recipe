@@ -78,11 +78,17 @@ base = "When enabled, game-generated industries can be placed at any valid locat
 [STR_CARGO_SUBTYPE_DISPLAY_CARGO_SUPPLIED_FLAG]
 base = " {BLACK}(supplied)"
 
-[STR_CARGO_SUBTYPE_DISPLAY_CARGO_REQUIRED_FLAG]
-base = " {BLACK}(required)"
+[STR_CARGO_SUBTYPE_DISPLAY_CARGO_STOCK]
+base = " {BLACK}({COMMA}/{COMMA})"
 
-[STR_CARGO_SUBTYPE_DISPLAY_CARGO_REQUIRED_SUPPLIED_FLAG]
-base = " {BLACK}(required, supplied)"
+[STR_CARGO_SUBTYPE_DISPLAY_CARGO_SUPPLIED_STOCK]
+base = " {BLACK}(supplied, {COMMA}/{COMMA})"
+
+[STR_CARGO_SUBTYPE_DISPLAY_CARGO_REQUIRED_STOCK]
+base = " {BLACK}(required, {COMMA}/{COMMA})"
+
+[STR_CARGO_SUBTYPE_DISPLAY_CARGO_REQUIRED_SUPPLIED_STOCK]
+base = " {BLACK}(required, supplied, {COMMA}/{COMMA})"
 
 [STR_EXTRA_TEXT_SECONDARY_NON_COMBINATORY]
 base = "{BLACK}Only produces when the {WHITE}required {BLACK}cargos (marked {WHITE}(required){BLACK}) are supplied."

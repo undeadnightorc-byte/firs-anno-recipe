@@ -14,12 +14,16 @@ switch (FEAT_INDUSTRIES, SELF, ${industry.id}_extra_text, economy) {
 
 <tal:economies repeat="economy industry.economies_enabled_for_industry">
     <!--! up to 8 cargos, n.b. supplied_flag_cargo_n register names are indexed to 1 not 0 -->
+    <!--! tag each accepted cargo as (required) or (optional) from required_input_mask, plus (supplied) if delivered in last 27 cycles -->
     <tal:cargos repeat="input_cargo industry.get_property('accept_cargos_with_input_ratios', economy)">
         switch (FEAT_INDUSTRIES, SELF, ${industry.id}_cargo_subtype_display_cargo_${input_cargo[0]}_economy_${economy.numeric_id}, [
-                LOAD_PERM(${get_perm_num("supplied_cycles_remaining_cargo_" + str(repeat.input_cargo.number))})
+                (LOAD_PERM(${get_perm_num("required_input_mask")}) == 0 ? 2 : getbits(LOAD_PERM(${get_perm_num("required_input_mask")}), ${str(repeat.input_cargo.number - 1)}, 1) * 2)
+                + (LOAD_PERM(${get_perm_num("supplied_cycles_remaining_cargo_" + str(repeat.input_cargo.number))}) > 0 ? 1 : 0)
             ]) {
-            0: return 0x3800 + string(STR_EMPTY);
-            return 0x3800 + string(STR_CARGO_SUBTYPE_DISPLAY_CARGO_SUPPLIED_FLAG);
+            0: return 0x3800 + string(STR_CARGO_SUBTYPE_DISPLAY_CARGO_OPTIONAL_FLAG);
+            1: return 0x3800 + string(STR_CARGO_SUBTYPE_DISPLAY_CARGO_OPTIONAL_SUPPLIED_FLAG);
+            2: return 0x3800 + string(STR_CARGO_SUBTYPE_DISPLAY_CARGO_REQUIRED_FLAG);
+            3: return 0x3800 + string(STR_CARGO_SUBTYPE_DISPLAY_CARGO_REQUIRED_SUPPLIED_FLAG);
         }
     </tal:cargos>
     switch (FEAT_INDUSTRIES, SELF, ${industry.id}_cargo_subtype_display_switch_cargo_economy_${economy.numeric_id}, getbits(extra_callback_info2, 16, 8)) {

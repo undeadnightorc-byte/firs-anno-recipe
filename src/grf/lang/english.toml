@@ -72,20 +72,32 @@ base = "FIRS includes a set of landscaping objects, which players can place to m
 [STR_CARGO_SUBTYPE_DISPLAY_CARGO_SUPPLIED_FLAG]
 base = " {BLACK}(supplied)"
 
+[STR_CARGO_SUBTYPE_DISPLAY_CARGO_REQUIRED_FLAG]
+base = " {BLACK}(required)"
+
+[STR_CARGO_SUBTYPE_DISPLAY_CARGO_REQUIRED_SUPPLIED_FLAG]
+base = " {BLACK}(required, supplied)"
+
+[STR_CARGO_SUBTYPE_DISPLAY_CARGO_OPTIONAL_FLAG]
+base = " {BLACK}(optional)"
+
+[STR_CARGO_SUBTYPE_DISPLAY_CARGO_OPTIONAL_SUPPLIED_FLAG]
+base = " {BLACK}(optional, supplied)"
+
 [STR_EXTRA_TEXT_SECONDARY_NON_COMBINATORY]
-base = "{BLACK}Supply {WHITE}at least one {BLACK} required cargo for maximum production."
+base = "{BLACK}Only produces when the {WHITE}required {BLACK}cargos (marked {WHITE}(required){BLACK}) are supplied."
 
 [STR_EXTRA_TEXT_SECONDARY_COMBINATORY_BOTH]
-base = "{BLACK}For maximum production rate, supply {WHITE}both {BLACK}required cargos at least once every three minutes."
+base = "{BLACK}Only produces when {WHITE}both {BLACK}required cargos are supplied."
 
 [STR_EXTRA_TEXT_SECONDARY_COMBINATORY_ALL]
-base = "{BLACK}For maximum production rate, supply {WHITE}all {BLACK}required cargos at least once every three minutes."
+base = "{BLACK}Only produces when {WHITE}all {BLACK}required cargos (marked {WHITE}(required){BLACK}) are supplied."
 
 [STR_EXTRA_TEXT_SECONDARY_COMBINATORY_ANY_TWO]
-base = "{BLACK}For maximum production rate, supply {WHITE}at least two {BLACK}required cargos at least once every three minutes."
+base = "{BLACK}Only produces when the {WHITE}two {BLACK}cargos marked {WHITE}(required){BLACK} are supplied. Supplying {WHITE}(optional){BLACK} cargos boosts production."
 
 [STR_EXTRA_TEXT_SECONDARY_COMBINATORY_ANY_THREE]
-base = "{BLACK}For maximum production rate, supply {WHITE}at least three {BLACK}required cargos at least once every three minutes."
+base = "{BLACK}Only produces when the {WHITE}three {BLACK}cargos marked {WHITE}(required){BLACK} are supplied. Supplying {WHITE}(optional){BLACK} cargos boosts production."
 
 [STR_EXTRA_TEXT_TOWN_PRODUCER]
 base = "{BLACK}Production is proportional to town population. At least {WHITE}{SIGNED_WORD} units{BLACK} and not more than {WHITE}{SIGNED_WORD} units{BLACK} of cargo will be produced every minute."

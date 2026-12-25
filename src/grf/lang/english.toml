@@ -69,6 +69,12 @@ base = "FIRS landscaping objects"
 [STR_PARAM_DESC_OBJECTS]
 base = "FIRS includes a set of landscaping objects, which players can place to make certain industries appear larger. Landscape object have no gameplay effect. Landscaping objects can be turned on or off."
 
+[STR_PARAM_NAME_RANDOM_INDUSTRY_LOCATIONS]
+base = "Random industry locations"
+
+[STR_PARAM_DESC_RANDOM_INDUSTRY_LOCATIONS]
+base = "When enabled, game-generated industries can be placed at any valid location: FIRS clustering, keystone industry proximity, minimum distance between industries and town population rules are ignored. Terrain fit checks and economy biome rules still apply. Player-founded industries are unaffected."
+
 [STR_CARGO_SUBTYPE_DISPLAY_CARGO_SUPPLIED_FLAG]
 base = " {BLACK}(supplied)"
 

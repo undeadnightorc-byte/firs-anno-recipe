@@ -85,6 +85,14 @@ grf {
 			def_value: 1;
 		}
 	}
+	param 11 {
+		random_industry_locations {
+			name: string(STR_PARAM_NAME_RANDOM_INDUSTRY_LOCATIONS);
+			desc: string(STR_PARAM_DESC_RANDOM_INDUSTRY_LOCATIONS);
+			type: bool;
+			def_value: 1;
+		}
+	}
 }
 
 basecost {

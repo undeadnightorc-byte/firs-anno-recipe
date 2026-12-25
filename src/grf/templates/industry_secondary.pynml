@@ -49,6 +49,8 @@
                 extra_text_industry:      ${industry.id}_extra_text;
                 cargo_subtype_display:    ${industry.id}_cargo_subtype_display;
                 colour:                   switch_colour_${industry.colour_scheme_name}(${industry.numeric_id});
+                build_prod_change:        ${industry.id}_build_prod_change;
+                stop_accept_cargo:        ${industry.id}_stop_accept_cargo;
             }
         }
     }

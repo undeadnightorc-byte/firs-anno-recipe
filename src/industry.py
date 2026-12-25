@@ -9,6 +9,7 @@ from collections import deque
 import copy
 import os.path
 import json
+import itertools
 
 currentdir = os.curdir
 
@@ -2613,6 +2614,20 @@ class IndustrySecondary(Industry):
                 "unused",
                 "unused",
                 "unused",
+                # ANNO-style recipe model: registers appended after the legacy 16, so legacy numbers stay stable
+                # quantity of each accepted cargo held in the input buffer (indexed by accepted cargo order, 1-based)
+                "input_buffer_cargo_1",
+                "input_buffer_cargo_2",
+                "input_buffer_cargo_3",
+                "input_buffer_cargo_4",
+                "input_buffer_cargo_5",
+                "input_buffer_cargo_6",
+                "input_buffer_cargo_7",
+                "input_buffer_cargo_8",
+                # bitmask of accepted cargos that are required (bit 0 = first accepted cargo); set at industry construction
+                "required_input_mask",
+                # production boost percent from optional (non-required) cargos, 100 = no boost
+                "production_boost_percent",
             ],
         )
         # guard against prospect chance kword being set, it's pure cruft for secondary industry (harmless, but needless)
@@ -2622,6 +2637,43 @@ class IndustrySecondary(Industry):
                 + self.id
                 + "; secondary industries should not set prospect_chance"
             )
+
+    def get_required_input_count(self, economy):
+        """Number of accepted cargos that are *required* for production (ANNO-style recipe model).
+
+        Derived from the legacy input ratios:
+          - 1 or 2 inputs: all are required
+          - ratios summing to 8 (the common FIRS case): all are required
+          - all ratios equal 8 (non-combinatory, e.g. food_processor): all are required
+          - average ratio 3 (e.g. appliance_factory): 3 are required, chosen at random at build
+          - otherwise (e.g. metal_works 'any two'): 2 are required, chosen at random at build
+        """
+        cargos = self.get_property("accept_cargos_with_input_ratios", economy)
+        if cargos is None:
+            return 0
+        ratios = [cargo[1] for cargo in cargos]
+        if len(ratios) <= 2:
+            return len(ratios)
+        if sum(ratios) == 8:
+            return len(ratios)
+        if all(ratio == 8 for ratio in ratios):
+            return len(ratios)
+        if sum(ratios) // len(ratios) == 3:
+            return 3
+        return 2
+
+    def is_required_inputs_random(self, economy):
+        cargos = self.get_property("accept_cargos_with_input_ratios", economy)
+        if cargos is None:
+            return False
+        return self.get_required_input_count(economy) < len(cargos)
+
+    def get_required_input_masks(self, economy):
+        """All combinations of required - of - accepted cargos as bit masks; used to randomise required inputs at build"""
+        cargos = self.get_property("accept_cargos_with_input_ratios", economy)
+        n = len(cargos) if cargos is not None else 0
+        r = self.get_required_input_count(economy)
+        return [sum(1 << i for i in combo) for combo in itertools.combinations(range(n), r)]
 
     def get_prod_ratio(self, cargo_num, economy):
         if cargo_num > len(

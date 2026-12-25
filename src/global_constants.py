@@ -341,7 +341,7 @@ tile_numeric_ids = dict(
     chemical_plant_tile_2=254,
 )
 
-grfid = "F1250009"
+grfid = "F125A001"
 
 metadata = {
     "dev_thread_url": "http://www.tt-forums.net/viewtopic.php?t=41607",
@@ -796,3 +796,13 @@ valid_cargo_colours = [
     150,
     187,
 ]
+
+# ANNO-style secondary industry recipe model (custom fork additions)
+# Quantity of each required input consumed per production cycle (256 tick callback)
+SECONDARY_RECIPE_INPUT_QTY = 8
+# Maximum amount of each input held in the input buffer; stop_accept_cargo refuses cargo at this level
+SECONDARY_INPUT_BUFFER_CAP = 32
+# Production boost (percent points) per optional (non-required) cargo supplied in a production cycle
+SECONDARY_OPTIONAL_CARGO_BOOST_PERCENT = 20
+# Upper limit on production boost percent
+SECONDARY_MAX_PRODUCTION_BOOST_PERCENT = 200
